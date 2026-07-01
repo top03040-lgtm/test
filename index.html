@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAMAZU</title>
+<link rel="icon" type="image/jpeg" href="https://profile.img.sooplive.co.kr/LOGO/ta/tamazu/tamazu.jpg">
+<meta name="description" content="TAMAZU 공식 팬페이지">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TAMAZU">
+<meta property="og:description" content="노래하는 고양이 버튜버 타마즈 공식 페이지">
+<meta property="og:image" content="https://profile.img.sooplive.co.kr/LOGO/ta/tamazu/tamazu.jpg">
+<meta property="og:image:width" content="600"><meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Shippori+Mincho:wght@600;700&family=M+PLUS+Rounded+1c:wght@700;800&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#4F3D43; --ink-soft:#5E4A50; --ink-mute:#6E5A60; --muted:#A98E94;
+    --pink:#E58BA0; --pink-deep:#C76B82; --pink-soft:#9A5C6C;
+    --line:#ECC9D2; --line-2:#F3DCE2; --bg:#FBE8DF; --bg-warm:#FAE0D5;
+    --live:#5BC48A; --card:rgba(255,255,255,.82);
+    /* fx.js 호환용 별칭 */
+    --main:#E58BA0; --main-dark:#C76B82; --main-light:#F7D8E0; --char:none;
+    --shadow-hover:0 14px 34px rgba(229,139,160,.28);
+  }
+  body.dark{
+    --ink:#F3E6E9; --ink-soft:#E4D2D7; --ink-mute:#CDB7BD; --muted:#A98E94;
+    --pink:#F2A9BC; --pink-deep:#F6C2D0; --pink-soft:#E7B3C0;
+    --line:rgba(255,255,255,.18); --line-2:rgba(255,255,255,.14); --bg:#1d1117; --bg-warm:#2a1620;
+    --live:#7BD9A5; --card:rgba(30,18,24,.74);
+    --main:#F2A9BC; --main-dark:#F6C2D0; --main-light:#3a2028;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--bg); font-family:'Gowun Dodum',sans-serif; overflow-x:hidden; transition:background .25s; }
+
+  .wrap{ position:relative; width:100%; height:100svh; min-height:600px; overflow:hidden; background:var(--bg);
+    opacity:0; transition:opacity .5s ease; }
+  body.ready .wrap{ opacity:1; }
+
+  .scene__bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; }
+  body.dark .scene__bg{ filter:brightness(.5) saturate(.85); }
+  .scene__wash{ position:absolute; inset:0; background:linear-gradient(100deg, rgba(255,248,242,.4), rgba(255,248,242,.06) 52%, transparent 76%); }
+  body.dark .scene__wash{ background:linear-gradient(100deg, rgba(20,10,14,.46), rgba(20,10,14,.12) 52%, transparent 76%); }
+  .scene__glow{ position:absolute; left:50%; top:43%; transform:translate(-50%,-50%);
+    width:min(84vh,1040px); height:min(84vh,1040px); border-radius:50%; z-index:3;
+    background:radial-gradient(circle, rgba(255,251,246,.9) 0%, rgba(255,243,237,.46) 40%, transparent 66%); }
+  body.dark .scene__glow{ background:radial-gradient(circle, rgba(60,30,40,.7) 0%, rgba(50,22,32,.36) 40%, transparent 66%); }
+  /* 캐릭터: 화면 높이에 꽉 차게 + 바닥 그라운딩 */
+  .scene__char{ position:absolute; left:50%; bottom:-12px; transform:translateX(-50%);
+    height:102%; aspect-ratio:1920/1080; z-index:5; animation:floatY 7.5s ease-in-out infinite; }
+  .scene__char img{ width:100%; height:100%; object-fit:contain; object-position:48% bottom;
+    filter:saturate(1.06) brightness(1.02) drop-shadow(0 22px 44px rgba(170,110,125,.3)); }
+  body.dark .scene__char img{ filter:saturate(1) brightness(.92) drop-shadow(0 22px 44px rgba(0,0,0,.45)); }
+  .scene__soft{ position:absolute; left:50%; bottom:-12px; transform:translateX(-50%);
+    height:102%; aspect-ratio:1920/1080; z-index:6; pointer-events:none;
+    background:linear-gradient(165deg, rgba(255,228,210,.14), transparent 40%, rgba(243,180,160,.1)); mix-blend-mode:soft-light; }
+  .scene__blend{ position:absolute; left:0; right:0; bottom:0; height:15vh; min-height:110px; z-index:6; pointer-events:none;
+    background:linear-gradient(0deg, var(--bg-warm), transparent); }
+
+  /* 상단 내비 */
+  .topnav{ position:absolute; top:0; left:0; right:0; z-index:9; display:flex; align-items:center; justify-content:flex-start;
+    gap:clamp(14px,1.6vw,26px); padding:18px clamp(18px,3vw,52px); }
+  .brand{ display:flex; align-items:center; gap:11px; }
+  .mark{ width:42px; height:42px; border-radius:12px; background:var(--pink); border:1px solid rgba(255,255,255,.6);
+    overflow:hidden; display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Zen Maru Gothic'; font-weight:900; font-size:21px; flex:0 0 auto; cursor:pointer; }
+  .mark img{ width:100%; height:100%; object-fit:cover; }
+  .bn{ font-family:'Zen Maru Gothic'; font-weight:900; font-size:18px; color:var(--ink); letter-spacing:.1em; line-height:1.1; }
+  .bs{ font-family:'Shippori Mincho'; font-size:9px; color:var(--ink-mute); letter-spacing:.3em; opacity:.8; }
+  .nav-links{ margin-left:auto; display:flex; align-items:center; gap:clamp(16px,2vw,34px); }
+  .nav-links a{ color:var(--ink-mute); text-decoration:none; font-size:clamp(17px,1.25vw,21px); font-weight:600; white-space:nowrap; transition:color .15s; }
+  .nav-links a:hover{ color:var(--pink-deep); }
+  .nav-links a.on{ color:var(--pink-deep); font-weight:800; }
+  .nav-right{ display:flex; align-items:center; gap:10px; flex:0 0 auto; }
+  .pill{ padding:9px 18px; background:var(--card); border:1px solid var(--line); border-radius:999px; color:var(--pink-deep); font-size:13.5px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  .tsw{ width:38px; height:38px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); cursor:pointer; font-size:15px; flex:0 0 auto; }
+
+  .vacc{ position:absolute; right:clamp(16px,2.4vw,48px); top:118px; z-index:7; writing-mode:vertical-rl;
+    font-family:'Shippori Mincho'; font-weight:600; letter-spacing:.5em; color:var(--ink-mute); opacity:.5; font-size:clamp(13px,1vw,18px); }
+
+  /* 히어로 */
+  .hero{ position:absolute; left:clamp(20px,4vw,68px); top:37%; transform:translateY(-50%); z-index:8; width:min(560px,44vw); }
+  .badge{ display:inline-flex; align-items:center; gap:9px; background:var(--card); border:1px solid var(--line);
+    backdrop-filter:blur(6px); border-radius:999px; padding:8px 16px; font-size:14px; color:var(--pink-soft); margin-bottom:18px; }
+  .live-dot{ width:9px; height:9px; border-radius:50%; background:var(--live); box-shadow:0 0 10px var(--live); animation:pulse 1.4s infinite; flex:0 0 auto; }
+  .ttl{ font-family:'Zen Maru Gothic'; font-weight:900; color:var(--ink); line-height:.95; font-size:clamp(58px,8.2vw,116px); text-shadow:0 4px 20px rgba(255,250,247,.7); }
+  body.dark .ttl{ text-shadow:0 4px 20px rgba(0,0,0,.45); }
+  .ttl .d{ color:var(--pink); }
+  .roman{ font-family:'M PLUS Rounded 1c'; font-weight:800; letter-spacing:.4em; color:var(--ink-mute); opacity:.85; font-size:clamp(18px,1.7vw,30px); margin-top:8px; }
+  .lead{ color:var(--ink-soft); line-height:1.7; font-size:clamp(15px,1.2vw,21px); margin-top:22px; max-width:440px; text-shadow:0 2px 12px rgba(255,250,247,.6); }
+  body.dark .lead{ text-shadow:0 2px 12px rgba(0,0,0,.4); }
+  .cta{ display:flex; gap:13px; margin-top:30px; flex-wrap:wrap; }
+  .btn{ border-radius:999px; font-weight:700; cursor:pointer; border:none; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; font-family:inherit; white-space:nowrap; padding:15px 30px; font-size:17px; }
+  .btn--p{ background:var(--pink); color:#fff; box-shadow:0 12px 30px rgba(229,139,160,.4); }
+  .btn--g{ background:var(--card); border:1.5px solid var(--line); color:var(--pink-deep); }
+
+  /* 오른쪽 사이드 패널 — 좌우 균형 */
+  .side{ position:absolute; right:clamp(20px,4vw,68px); top:50%; transform:translateY(-52%); z-index:8; width:min(300px,25vw); display:flex; flex-direction:column; gap:14px; }
+  .scard{ background:var(--card); border:1px solid var(--line-2); backdrop-filter:blur(12px); border-radius:18px; padding:16px 18px; box-shadow:0 12px 34px rgba(150,100,115,.14); }
+  .scard__h{ font-family:'Zen Maru Gothic'; font-weight:900; font-size:14px; color:var(--pink-deep); margin-bottom:13px; display:flex; align-items:center; gap:6px; }
+  .stats{ display:grid; grid-template-columns:1fr 1fr; gap:14px 10px; }
+  .stat{ display:flex; flex-direction:column; gap:3px; }
+  .stat .k{ font-size:11px; color:var(--muted); }
+  .stat .v{ font-size:16px; color:var(--ink); font-weight:700; font-family:'Zen Maru Gothic'; }
+  .links{ display:flex; flex-direction:column; gap:8px; }
+  .lchip{ display:flex; align-items:center; justify-content:space-between; padding:11px 15px; border-radius:12px; background:var(--bg); border:1px solid var(--line); color:var(--pink-deep); font-size:14px; font-weight:700; text-decoration:none; transition:.15s; }
+  .lchip:hover{ border-color:var(--pink); }
+  .lchip::after{ content:'↗'; opacity:.45; }
+
+  /* 최근 영상 */
+  .recent{ position:absolute; left:clamp(20px,4vw,68px); right:clamp(20px,4vw,68px); bottom:26px; z-index:8; }
+  .recent__head{ display:flex; align-items:baseline; gap:11px; margin-bottom:12px; }
+  .recent__head b{ font-family:'Zen Maru Gothic'; font-size:18px; color:var(--ink); }
+  .recent__head small{ font-family:'Shippori Mincho'; font-size:11px; letter-spacing:.3em; color:var(--ink-mute); opacity:.7; }
+  .recent__head a{ margin-left:auto; font-size:13px; color:var(--pink-deep); text-decoration:none; font-weight:700; }
+  .grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; max-width:720px; }
+  .vcard{ background:var(--card); border:1px solid var(--line-2); backdrop-filter:blur(12px); border-radius:16px; padding:9px; text-decoration:none; display:block; }
+  .vcard .th{ aspect-ratio:16/9; border-radius:11px; overflow:hidden; position:relative; background:#FCE0E7; }
+  .vcard .th img{ width:100%; height:100%; object-fit:cover; }
+  .vcard .th .ph{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:30px; background:linear-gradient(135deg,#FCE0E7,#F7D0DC); }
+  .vcard .nm{ font-size:13px; color:var(--ink); margin:9px 4px 0; line-height:1.35; height:36px; overflow:hidden; }
+  .vcard .mt{ font-size:11.5px; color:var(--muted); margin:5px 4px 2px; }
+  .rbadge{ position:absolute; top:7px; left:7px; background:#E8576A; color:#fff; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:6px; }
+  .rdur{ position:absolute; bottom:7px; right:7px; background:rgba(0,0,0,.55); color:#fff; font-size:10.5px; padding:2px 7px; border-radius:5px; }
+
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:.5; transform:scale(.7); } }
+  @keyframes floatY{ 0%,100%{ transform:translate(-50%,0); } 50%{ transform:translate(-50%,-13px); } }
+
+  /* 문의 모달 */
+  .iq-ov{ position:fixed; inset:0; background:rgba(34,18,24,.45); display:none; align-items:center; justify-content:center; z-index:300; padding:16px; }
+  .iq-ov.show{ display:flex; }
+  .iq-m{ background:var(--bg); border:1px solid var(--line); border-radius:24px; width:100%; max-width:420px; padding:26px; box-shadow:0 20px 60px rgba(80,40,55,.35); }
+  body.dark .iq-m{ background:#241420; }
+  .iq-t{ font-family:'Zen Maru Gothic'; font-weight:900; font-size:18px; color:var(--ink); margin-bottom:4px; }
+  .iq-d{ font-size:13px; color:var(--ink-soft); margin-bottom:16px; }
+  .iq-in{ width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line); font-size:14px; outline:none; margin-bottom:10px; font-family:inherit; background:#fff; color:var(--ink); }
+  body.dark .iq-in{ background:#1d1117; color:var(--ink); }
+  .iq-in:focus{ border-color:var(--pink); }
+  .iq-bs{ display:flex; gap:8px; margin-top:6px; }
+  .iq-bs button{ flex:1; padding:12px; border-radius:12px; border:none; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .iq-send{ background:var(--pink); color:#fff; } .iq-cancel{ background:var(--line-2); color:var(--pink-deep); }
+
+  /* 모바일: 캐릭터를 상단 배너로, 콘텐츠 세로 스택 */
+  @media (max-width:860px){
+    .wrap{ height:auto; min-height:0; overflow:visible; }
+    .scene__bg{ position:absolute; height:46vh; min-height:280px; }
+    .scene__char{ position:absolute; height:46vh; min-height:280px; bottom:auto; top:56px; }
+    .scene__soft,.scene__glow{ height:46vh; min-height:280px; top:56px; bottom:auto; }
+    .scene__blend{ height:46vh; min-height:280px; }
+    .topnav{ flex-wrap:wrap; }
+    .nav-links{ order:3; width:100%; margin-left:0; overflow-x:auto; padding-bottom:2px; }
+    .vacc{ display:none; }
+    .hero{ position:relative; left:0; top:0; transform:none; width:auto; padding:calc(46vh + 20px) clamp(18px,5vw,32px) 0; }
+    .hero .ttl{ font-size:60px; }
+    .side{ position:relative; right:0; top:0; transform:none; width:auto; padding:22px clamp(18px,5vw,32px) 0; }
+    .side .stats{ grid-template-columns:repeat(4,1fr); }
+    .recent{ position:relative; left:0; right:0; bottom:0; padding:24px clamp(18px,5vw,32px) 32px; }
+    .grid{ grid-template-columns:1fr; max-width:460px; }
+    .vcard .th{ height:150px; }
+  }
+  @media (prefers-reduced-motion:reduce){ .scene__char,.live-dot{ animation:none; } .wrap{ transition:none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <img class="scene__bg" id="bgImg" src="assets/bg-takoyaki.png" alt="">
+  <div class="scene__wash"></div>
+  <div class="scene__glow"></div>
+  <div class="scene__char" id="charWrap"><img id="charImg" src="assets/char-cutout.png" alt="TAMAZU"></div>
+  <div class="scene__soft"></div>
+  <div class="scene__blend"></div>
+
+  <nav class="topnav">
+    <div class="brand">
+      <div class="mark" id="avatarWrap" title="TAMAZU">
+        <img id="avatarImg" alt="" style="display:none">
+        <span id="avatarEmoji">🐾</span>
+      </div>
+      <div><div class="bn" id="logoText">TAMAZU</div><div class="bs">ねこ VTUBER</div></div>
+    </div>
+    <div class="nav-links">
+      <a class="on" href="index.html">홈</a>
+      <a href="profile/">프로필</a>
+      <a href="schedule/">일정</a>
+      <a href="dress/">옷장</a>
+      <a href="work/">업보</a>
+      <a href="song/">노래책</a>
+    </div>
+    <div class="nav-right">
+      <button class="pill" type="button" onclick="openInquiry()">✉️ 문의</button>
+      <button class="tsw" id="themeSwitch" type="button" aria-label="다크모드">🌙</button>
+    </div>
+  </nav>
+
+  <div class="vacc">桃色の小さな部屋へようこそ</div>
+
+  <div class="hero">
+    <div class="ttl" id="ttl"><span id="info-name">타마즈</span></div>
+    <div class="roman">TAMAZU</div>
+    <div class="lead" id="info-catchphrase">핑크빛 작은 방에서 노래하고 게임하는 고양이 버튜버. 오늘 밤도 함께해요 🤍</div>
+  </div>
+
+  <div class="recent" id="songs-card">
+    <div class="recent__head"><b>최근 영상 & 방송</b><small>さいきんのどうが</small><a href="profile/">전체 보기 →</a></div>
+    <div class="grid" id="ovod-grid">
+      <a class="vcard" href="profile/"><div class="th"><img src="assets/room-penguin.png" style="object-position:50% 30%"><span class="rbadge">다시보기</span><span class="rdur">1:42:30</span></div><div class="nm">펭귄이랑 같이 방 청소했어요 🐧</div><div class="mt">최근 방송</div></a>
+      <a class="vcard" href="profile/"><div class="th"><img src="assets/room-closeup.png" style="object-position:50% 26%"><span class="rdur">2:05:11</span></div><div class="nm">심야 마인크래프트, 같이 집 지어요 🌙</div><div class="mt">최근 방송</div></a>
+      <a class="vcard" href="profile/"><div class="th"><img src="assets/hero-portrait.png" style="object-position:54% 6%"><span class="rdur">4:12</span></div><div class="nm">신곡 「ぴんく」 커버 불러봤어요 🎀</div><div class="mt">최근 방송</div></a>
+    </div>
+  </div>
+</div>
+
+<!-- 문의 모달 -->
+<div class="iq-ov" id="iq-ov" onclick="if(event.target===this)closeInquiry()">
+  <div class="iq-m">
+    <div class="iq-t">✉️ 문의하기</div>
+    <div class="iq-d">TAMAZU에게 하고 싶은 말을 남겨주세요 ♡</div>
+    <input class="iq-in" id="iq-nick" placeholder="닉네임 (필수)">
+    <textarea class="iq-in" id="iq-msg" rows="4" placeholder="문의 내용을 적어주세요"></textarea>
+    <div class="iq-bs"><button class="iq-cancel" onclick="closeInquiry()">취소</button><button class="iq-send" onclick="sendInquiry()">보내기 ♥</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase.js"></script>
+<script>
+  const defaults = {
+    'soop-id': 'tamazu',
+    avatar: '',
+    'hero-char': '',
+    'hero-bg': '',
+    'info-name': '타마즈',
+    'info-tagline': '2026년 데뷔 · 노래하는 고양이 버튜버',
+    'info-catchphrase': '핑크빛 작은 방에서 노래하고 게임하는 고양이 버튜버. 오늘 밤도 함께해요 🤍',
+    'info-fanname': '타마링',
+    'info-birth': '3월 15일',
+    'info-debut': '2026년',
+    'info-mbti': 'ENFP',
+    'sns-url': '',
+    'soop-url': '',
+    'youtube-url': '',
+    birthday: '',
+  };
+
+  function soopAvatar(id){ if(!id) return null; id=id.trim().toLowerCase(); if(id.length<2||id.indexOf('{')>=0) return null;
+    return 'https://profile.img.sooplive.co.kr/LOGO/'+id.slice(0,2)+'/'+id+'/'+id+'.jpg'; }
+
+  async function load(){
+    let saved = {};
+    try{ const { data } = await db.from('profile').select('data').eq('id',1); if(data&&data[0]&&data[0].data) saved=data[0].data; }
+    catch(e){ console.log('profile load', e); }
+    const d = { ...defaults, ...saved };
+
+    const url = d.avatar || soopAvatar(d['soop-id']);
+    const img = document.getElementById('avatarImg'), em = document.getElementById('avatarEmoji');
+    if(url && img){ img.onload=function(){ img.style.display='block'; if(em) em.style.display='none'; }; img.onerror=function(){ img.style.display='none'; }; img.src=url; }
+
+    var setTxt=function(id,v){ var el=document.getElementById(id); if(el&&v!=null) el.textContent=v; };
+    setTxt('info-name', d['info-name']); setTxt('logoText', d['info-name'] ? d['info-name'] : 'TAMAZU');
+    setTxt('info-tagline', d['info-tagline']);
+    var lead=document.getElementById('info-catchphrase'); if(lead && d['info-catchphrase']) lead.textContent=d['info-catchphrase'];
+    var sns=document.getElementById('followLink'); if(sns && d['sns-url']) sns.href=d['sns-url'];
+
+    // 오른쪽 프로필 카드
+    setTxt('info-fanname', d['info-fanname']); setTxt('info-birth', d['info-birth']);
+    setTxt('info-debut', d['info-debut']); setTxt('info-mbti', d['info-mbti']);
+    // 바로가기 링크. SOOP는 아이디로 자동 생성, 나머지는 관리자에서 채우면 연결(비어도 카드는 유지)
+    var setLink=function(id,url){ var a=document.getElementById(id); if(a && url) a.href=url; };
+    var soopUrl = d['soop-url'] || ((d['soop-id'] && d['soop-id'].indexOf('{')<0) ? 'https://ch.sooplive.co.kr/'+d['soop-id'].trim().toLowerCase() : '');
+    setLink('link-soop', soopUrl); setLink('link-yt', d['youtube-url']); setLink('link-x', d['sns-url']);
+
+    var ci=document.getElementById('charImg'); if(ci && d['hero-char']){ ci.referrerPolicy='no-referrer'; ci.src=d['hero-char']; }
+    var bi=document.getElementById('bgImg');   if(bi && d['hero-bg']){ bi.referrerPolicy='no-referrer'; bi.src=d['hero-bg']; }
+
+    if(typeof fxDday==='function' && d.birthday){
+      var n=fxDday(d.birthday);
+      if(n!==null){ var b=document.getElementById('taglineBadge'); if(b){ var s=document.createElement('span'); s.style.cssText='margin-left:6px;color:var(--pink-deep);font-weight:700'; s.textContent=(n===0?'· 오늘 생일 🎉':'· 생일 D-'+n); b.appendChild(s); } }
+    }
+
+    loadRecent();
+    document.body.classList.add('ready');
+  }
+
+  async function loadRecent(){
+    try{
+      const { data } = await db.from('original_songs').select('*').order('created_at',{ascending:false}).limit(3);
+      if(data && data.length){
+        var grid=document.getElementById('ovod-grid');
+        grid.innerHTML = data.map(function(v){
+          var thumb = v.thumbnail
+            ? '<img referrerpolicy="no-referrer" src="'+v.thumbnail+'">'
+            : '<div class="ph">🎬</div>';
+          return '<a class="vcard" href="profile/"><div class="th">'+thumb+'<span class="rbadge">다시보기</span></div>'
+               + '<div class="nm">'+(v.title||'')+'</div><div class="mt">최근 영상</div></a>';
+        }).join('');
+      }
+    }catch(e){ console.log('recent', e); }
+  }
+
+  load();
+  setTimeout(function(){ document.body.classList.add('ready'); }, 1600);
+
+  function openInquiry(){ document.getElementById('iq-ov').classList.add('show'); }
+  function closeInquiry(){ document.getElementById('iq-ov').classList.remove('show'); }
+  async function sendInquiry(){
+    var nick=document.getElementById('iq-nick').value.trim(); if(!nick){ alert('닉네임을 적어주세요'); return; }
+    var msg=document.getElementById('iq-msg').value.trim(); if(!msg){ alert('문의 내용을 적어주세요'); return; }
+    var ok=await insertRow('inquiries',{ nickname:nick, message:msg });
+    if(ok){ alert('문의가 전송됐어요! ♥'); document.getElementById('iq-nick').value=''; document.getElementById('iq-msg').value=''; closeInquiry(); }
+    else{ alert('전송 실패 ㅠㅠ 잠시 후 다시 시도해주세요'); }
+  }
+
+  if(window.parent!==window && typeof initIframeResize==='function'){ window.addEventListener('load', initIframeResize); setTimeout(initIframeResize, 800); }
+</script>
+<script>
+  (function(){
+    if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark');
+    var sw=document.getElementById('themeSwitch');
+    function refresh(){ if(sw) sw.textContent=document.body.classList.contains('dark')?'☀️':'🌙'; }
+    if(sw) sw.addEventListener('click', function(){ document.body.classList.toggle('dark');
+      localStorage.setItem('theme', document.body.classList.contains('dark')?'dark':'light'); refresh(); });
+    refresh();
+  })();
+</script>
+<script src="fx.js"></script>
+</body>
+</html>

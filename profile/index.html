@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>프로필 · TAMAZU</title>
+<link rel="icon" type="image/jpeg" href="https://profile.img.sooplive.co.kr/LOGO/ta/tamazu/tamazu.jpg">
+<meta property="og:title" content="프로필 · TAMAZU">
+<meta property="og:description" content="타코야끼 마니 주세요 — 노래하는 고양이 버튜버 타마즈">
+<meta property="og:image" content="https://profile.img.sooplive.co.kr/LOGO/ta/tamazu/tamazu.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Shippori+Mincho:wght@600;700&family=M+PLUS+Rounded+1c:wght@700;800&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#4F3D43; --ink-soft:#5E4A50; --ink-mute:#6E5A60; --muted:#A98E94;
+    --pink:#E58BA0; --pink-deep:#C76B82; --pink-soft:#9A5C6C;
+    --line:#ECC9D2; --line-2:#F3DCE2; --bg:#FBE8DF; --bg-warm:#FAE0D5; --card-bg:#FFF7F3;
+    --live:#5BC48A; --card:rgba(255,255,255,.9); --page:1080px;
+    --main:#E58BA0; --main-dark:#C76B82; --main-light:#F7D8E0; --char:none;
+    --shadow-hover:0 14px 34px rgba(229,139,160,.28); --text-soft:#B79AA0;
+  }
+  body.dark{
+    --ink:#F3E6E9; --ink-soft:#E4D2D7; --ink-mute:#CDB7BD; --muted:#A98E94;
+    --pink:#F2A9BC; --pink-deep:#F6C2D0; --pink-soft:#E7B3C0;
+    --line:rgba(255,255,255,.16); --line-2:rgba(255,255,255,.12); --bg:#1d1117; --bg-warm:#2a1620; --card-bg:#241420;
+    --live:#7BD9A5; --card:rgba(40,22,32,.86); --main:#F2A9BC; --main-dark:#F6C2D0; --main-light:#3a2028; --text-soft:#9A8188;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--bg); font-family:'Gowun Dodum',sans-serif; color:var(--ink); transition:background .25s; }
+  .wrap{ opacity:0; transition:opacity .4s ease; }
+  body.ready .wrap{ opacity:1; }
+  a{ color:inherit; }
+
+  /* 내비 (메인과 동일 톤) */
+  .topnav{ position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:clamp(14px,1.6vw,26px); padding:14px clamp(18px,3vw,52px);
+    background:linear-gradient(180deg, rgba(251,232,223,.96), rgba(251,232,223,.82)); backdrop-filter:blur(8px); border-bottom:1px solid var(--line-2); }
+  body.dark .topnav{ background:linear-gradient(180deg, rgba(29,17,23,.96), rgba(29,17,23,.82)); }
+  .brand{ display:flex; align-items:center; gap:11px; }
+  .mark{ width:40px; height:40px; border-radius:12px; background:var(--pink); border:1px solid rgba(255,255,255,.6); overflow:hidden; display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Zen Maru Gothic'; font-weight:900; font-size:20px; }
+  .mark img{ width:100%; height:100%; object-fit:cover; }
+  .bn{ font-family:'Zen Maru Gothic'; font-weight:900; font-size:17px; color:var(--ink); letter-spacing:.1em; line-height:1.1; }
+  .bs{ font-family:'Shippori Mincho'; font-size:9px; color:var(--ink-mute); letter-spacing:.3em; opacity:.8; }
+  .nav-links{ margin-left:auto; display:flex; align-items:center; gap:clamp(14px,1.7vw,28px); }
+  .nav-links a{ color:var(--ink-mute); text-decoration:none; font-size:clamp(15px,1.05vw,18px); font-weight:600; white-space:nowrap; }
+  .nav-links a.on{ color:var(--pink-deep); font-weight:800; }
+  .nav-right{ display:flex; align-items:center; gap:9px; }
+  .pill{ padding:8px 16px; background:var(--card); border:1px solid var(--line); border-radius:999px; color:var(--pink-deep); font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .tsw{ width:36px; height:36px; border-radius:999px; border:1.5px solid var(--line); background:var(--card); cursor:pointer; font-size:15px; }
+
+  /* 헤더 */
+  .phead{ position:relative; overflow:hidden; padding:56px 20px 40px; text-align:center;
+    background:radial-gradient(120% 90% at 50% -10%, #FFF2EC, transparent 60%); }
+  body.dark .phead{ background:radial-gradient(120% 90% at 50% -10%, #2a1620, transparent 60%); }
+  .blossom{ position:absolute; width:var(--s,34px); height:var(--s,34px); opacity:var(--o,.8); z-index:0; }
+  .blossom span{ position:absolute; left:50%; top:50%; width:44%; height:56%; background:#F7C2D0; border-radius:60% 60% 50% 50%; transform-origin:50% 100%; }
+  .blossom span:nth-child(1){ transform:translate(-50%,-100%) rotate(0deg); }
+  .blossom span:nth-child(2){ transform:translate(-50%,-100%) rotate(72deg); }
+  .blossom span:nth-child(3){ transform:translate(-50%,-100%) rotate(144deg); }
+  .blossom span:nth-child(4){ transform:translate(-50%,-100%) rotate(216deg); }
+  .blossom span:nth-child(5){ transform:translate(-50%,-100%) rotate(288deg); }
+  .blossom::after{ content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:22%; height:22%; background:#F6E27A; border-radius:50%; }
+  .avatar{ position:relative; z-index:2; width:132px; height:132px; margin:0 auto 18px; border-radius:50%; overflow:hidden; cursor:pointer;
+    border:5px solid #fff; box-shadow:0 14px 36px rgba(200,120,140,.3); background:var(--pink); display:flex; align-items:center; justify-content:center; font-size:52px; }
+  body.dark .avatar{ border-color:#3a2530; }
+  .avatar img{ width:100%; height:100%; object-fit:cover; }
+  .phead h1{ position:relative; z-index:2; margin:0; font-family:'Zen Maru Gothic'; font-weight:900; font-size:clamp(44px,6vw,72px); color:var(--ink); line-height:1; }
+  .phead h1 .d{ color:var(--pink); }
+  .phead .roman{ position:relative; z-index:2; font-family:'M PLUS Rounded 1c'; font-weight:800; letter-spacing:.4em; color:var(--ink-mute); font-size:clamp(14px,1.3vw,20px); margin-top:8px; }
+  .phead .say{ position:relative; z-index:2; margin:16px auto 0; max-width:520px; color:var(--pink-soft); font-size:clamp(14px,1.1vw,17px); }
+  .chips{ position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:9px; justify-content:center; margin-top:22px; }
+  .chip{ display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 15px; font-size:13.5px; color:var(--ink); }
+  .chip b{ color:var(--pink-deep); font-family:'Zen Maru Gothic'; }
+
+  /* 본문 */
+  .pbody{ max-width:var(--page); margin:0 auto; padding:8px clamp(16px,4vw,28px) 10px; }
+  .row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+  .row.one{ grid-template-columns:1fr; }
+  @media (max-width:760px){ .row{ grid-template-columns:1fr; } }
+  .card{ background:var(--card-bg); border:1px solid var(--line-2); border-radius:20px; padding:22px 24px; box-shadow:0 8px 26px rgba(160,110,125,.08); }
+  .card h2{ margin:0 0 16px; font-family:'Zen Maru Gothic'; font-weight:900; font-size:17px; color:var(--ink); display:flex; align-items:center; gap:8px; }
+  .card h2 small{ font-family:'Shippori Mincho'; font-size:10px; letter-spacing:.25em; color:var(--ink-mute); opacity:.7; font-weight:400; }
+
+  .info-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px 14px; }
+  .info-grid .f{ display:flex; flex-direction:column; gap:4px; }
+  .info-grid .f .k{ font-size:11.5px; color:var(--muted); }
+  .info-grid .f .v{ font-size:15.5px; color:var(--ink); font-weight:700; font-family:'Zen Maru Gothic'; }
+  .info-grid .f.wide{ grid-column:1/-1; }
+
+  .ld{ display:flex; gap:12px; }
+  .ld .box{ flex:1; border-radius:14px; padding:14px; text-align:center; }
+  .ld .love{ background:linear-gradient(135deg,#FDE9EF,#FBD9E4); }
+  .ld .hate{ background:linear-gradient(135deg,#E9F3EC,#DCEBE1); }
+  body.dark .ld .love{ background:rgba(242,169,188,.14); } body.dark .ld .hate{ background:rgba(120,217,165,.12); }
+  .ld .box .emoji{ font-size:30px; } .ld .box .lab{ font-size:12px; color:var(--ink-mute); margin-top:4px; }
+  .ld .box .val{ font-size:16px; font-weight:800; color:var(--ink); font-family:'Zen Maru Gothic'; margin-top:3px; }
+
+  .tmi{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .tmi li{ display:flex; gap:10px; align-items:flex-start; font-size:14.5px; color:var(--ink-soft); line-height:1.5; }
+  .tmi li::before{ content:'🐙'; flex:0 0 auto; font-size:14px; margin-top:1px; }
+  .tmi li b{ color:var(--pink-deep); }
+
+  .faq{ display:flex; flex-direction:column; gap:12px; }
+  .faq .q{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .faq .q .qq{ font-weight:800; color:var(--pink-deep); font-family:'Zen Maru Gothic'; font-size:14.5px; margin-bottom:6px; }
+  .faq .q .aa{ font-size:14px; color:var(--ink-soft); line-height:1.55; }
+
+  /* VOD */
+  .vgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+  .vitem{ border-radius:14px; overflow:hidden; background:var(--card); border:1px solid var(--line-2); }
+  .vitem .emb{ position:relative; width:100%; aspect-ratio:16/9; background:#FCE0E7; }
+  .vitem .emb iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .vitem .emb .ph{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:34px; }
+  .vitem .tt{ padding:11px 13px; font-size:14px; color:var(--ink); font-weight:600; }
+  .vempty{ color:var(--muted); font-size:14px; text-align:center; padding:20px; }
+
+  .links{ display:flex; flex-wrap:wrap; gap:10px; }
+  .lchip{ display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:12px; background:var(--card); border:1px solid var(--line); color:var(--pink-deep); font-size:14px; font-weight:700; text-decoration:none; }
+  .lchip:hover{ border-color:var(--pink); } .lchip::after{ content:'↗'; opacity:.45; }
+
+  footer{ text-align:center; color:var(--text-soft); font-size:12px; line-height:1.7; margin:26px 0 30px; }
+
+  /* 문의 모달 */
+  .iq-ov{ position:fixed; inset:0; background:rgba(34,18,24,.45); display:none; align-items:center; justify-content:center; z-index:300; padding:16px; }
+  .iq-ov.show{ display:flex; }
+  .iq-m{ background:var(--bg); border:1px solid var(--line); border-radius:24px; width:100%; max-width:420px; padding:26px; box-shadow:0 20px 60px rgba(80,40,55,.35); }
+  body.dark .iq-m{ background:#241420; }
+  .iq-t{ font-family:'Zen Maru Gothic'; font-weight:900; font-size:18px; color:var(--ink); margin-bottom:4px; }
+  .iq-d{ font-size:13px; color:var(--ink-soft); margin-bottom:16px; }
+  .iq-in{ width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line); font-size:14px; outline:none; margin-bottom:10px; font-family:inherit; background:#fff; color:var(--ink); }
+  body.dark .iq-in{ background:#1d1117; color:var(--ink); }
+  .iq-bs{ display:flex; gap:8px; } .iq-bs button{ flex:1; padding:12px; border-radius:12px; border:none; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .iq-send{ background:var(--pink); color:#fff; } .iq-cancel{ background:var(--line-2); color:var(--pink-deep); }
+
+  @media (max-width:760px){ .info-grid{ grid-template-columns:1fr; } .nav-links{ display:none; } }
+  @media (prefers-reduced-motion:reduce){ .wrap{ transition:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav">
+    <div class="brand"><div class="mark"><img id="navAv" alt="" style="display:none"><span id="navEm">🐾</span></div><div><div class="bn">TAMAZU</div><div class="bs">ねこ VTUBER</div></div></div>
+    <div class="nav-links">
+      <a href="../index.html">홈</a><a class="on" href="index.html">프로필</a><a href="../schedule/">일정</a>
+      <a href="../dress/">옷장</a><a href="../work/">업보</a><a href="../song/">노래책</a>
+    </div>
+    <div class="nav-right"><button class="pill" onclick="openInquiry()">✉️ 문의</button><button class="tsw" id="themeSwitch">🌙</button></div>
+  </nav>
+
+  <header class="phead">
+    <div class="blossom" style="left:8%; top:18%; --s:42px"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="blossom" style="right:10%; top:24%; --s:30px; --o:.6"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="blossom" style="right:16%; top:12%; --s:22px; --o:.5"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="avatar" id="avatarWrap"><img id="avatarImg" alt="" style="display:none"><span id="avatarEmoji">🐱</span></div>
+    <h1><span id="p-name">타마즈</span><span class="d">.</span></h1>
+    <div class="roman">TAMAZU</div>
+    <p class="say" id="p-say">타코야끼 마니 주세요! 노래하는 고양이 버튜버예요 🐙🎀</p>
+    <div class="chips">
+      <span class="chip"><b>생일</b> <span id="c-birth">2월 6일</span></span>
+      <span class="chip"><b>MBTI</b> <span id="c-mbti">INTP</span></span>
+      <span class="chip"><b>데뷔</b> <span id="c-debut">2026.3.15</span></span>
+      <span class="chip"><b>방송</b> <span id="c-time">저녁 7시</span></span>
+    </div>
+  </header>
+
+  <main class="pbody">
+    <div class="row">
+      <div class="card">
+        <h2>🐾 프로필 정보 <small>PROFILE</small></h2>
+        <div class="info-grid">
+          <div class="f wide"><span class="k">이름 뜻</span><span class="v" id="i-meaning">타코야끼 마니 주세요</span></div>
+          <div class="f"><span class="k">생일</span><span class="v" id="i-birth">2월 6일</span></div>
+          <div class="f"><span class="k">MBTI</span><span class="v" id="i-mbti">INTP</span></div>
+          <div class="f"><span class="k">방송 시작</span><span class="v" id="i-debut">2026.3.15</span></div>
+          <div class="f"><span class="k">팬애칭</span><span class="v" id="i-fandom">미정</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>💗 좋아 &amp; 싫어 <small>LIKE / HATE</small></h2>
+        <div class="ld">
+          <div class="box love"><div class="emoji" id="love-e">🐙</div><div class="lab">좋아하는 거</div><div class="val" id="love-v">타코야끼</div></div>
+          <div class="box hate"><div class="emoji" id="hate-e">🥒</div><div class="lab">싫어하는 거</div><div class="val" id="hate-v">오이</div></div>
+        </div>
+        <div style="margin-top:16px">
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px">방송 시간</div>
+          <div id="sched-text" style="font-size:14.5px;color:var(--ink-soft);line-height:1.6">저녁 7시 · 수요일 정기휴방 · 이외 휴방은 미리 공지</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h2>🫧 특이사항 <small>ABOUT ME</small></h2>
+        <ul class="tmi" id="tmi-list">
+          <li>현역 여대생 (3학년 2학기 재학 중)</li>
+          <li>1년 재수함</li>
+          <li>와튜버로 데뷔</li>
+          <li>데뷔에 알바로 모은 <b>500만원</b> 씀</li>
+          <li>콜센터 알바 경력자</li>
+          <li>원룸 거주 중 (큰 소리 못 냄)</li>
+          <li>고함항아리 보유 중</li>
+          <li>생일이 두 개임 — 좀 더 사주가 좋은 생일로 공개했어요 ㅎㅅㅎ</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>❓ 자주 묻는 질문 <small>FAQ</small></h2>
+        <div class="faq" id="faq-list">
+          <div class="q"><div class="qq">Q. 진짜 500만원 쓰셨어요?</div><div class="aa">데스크탑 + 아바타 + @ 계산하면…</div></div>
+          <div class="q"><div class="qq">Q. 이름 무슨 뜻이에요?</div><div class="aa">타코야끼 마니 주세요. 그냥 제가 타코야끼를 조아함.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row one">
+      <div class="card" id="songs-card">
+        <h2>🎬 다시보기 &amp; 클립 <small>VOD</small></h2>
+        <div class="vgrid" id="ovod-grid">
+          <div class="vempty">아직 등록된 영상이 없어요. 관리자에서 SOOP 다시보기 ID를 넣으면 여기에 떠요 🎀</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row one">
+      <div class="card">
+        <h2>🔗 관련 링크 <small>LINKS</small></h2>
+        <div class="links" id="link-list">
+          <a class="lchip" id="link-soop" href="https://www.sooplive.com/station/tamazu" target="_blank" rel="noopener">SOOP 방송국</a>
+          <!-- 추가 링크는 4차에서 관리자 링크 관리와 연동 -->
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2026 TAMAZU Official.<br>비즈니스 문의 — 문의 버튼을 이용해 주세요</footer>
+  </main>
+</div>
+
+<div class="iq-ov" id="iq-ov" onclick="if(event.target===this)closeInquiry()">
+  <div class="iq-m">
+    <div class="iq-t">✉️ 문의하기</div><div class="iq-d">타마즈에게 하고 싶은 말을 남겨주세요 ♡</div>
+    <input class="iq-in" id="iq-nick" placeholder="닉네임 (필수)">
+    <textarea class="iq-in" id="iq-msg" rows="4" placeholder="문의 내용을 적어주세요"></textarea>
+    <div class="iq-bs"><button class="iq-cancel" onclick="closeInquiry()">취소</button><button class="iq-send" onclick="sendInquiry()">보내기 ♥</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../supabase.js"></script>
+<script>
+  // admin이 관리하는 profile.data 키에 맞춤(값 없으면 아래 실제 기본값 유지)
+  const defaults = {
+    'soop-id':'tamazu', avatar:'',
+    'info-name':'타마즈',
+    'info-catchphrase':'타코야끼 마니 주세요! 노래하는 고양이 버튜버예요 🐙🎀',
+    'info-meaning':'타코야끼 마니 주세요',
+    'info-birth':'2월 6일',
+    'info-debut':'2026.3.15',
+    'info-mbti':'INTP',
+    'info-fandom':'',
+    'info-schedule':'저녁 7시 · 수요일 정기휴방 · 이외 휴방은 미리 공지',
+    'like1':'타코야끼 🐙', 'dislike1':'오이 🥒',
+    'info-tmi':'현역 여대생 (3학년 2학기 재학 중)\n1년 재수함\n와튜버로 데뷔\n데뷔에 알바로 모은 500만원 씀\n콜센터 알바 경력자\n원룸 거주 중 (큰 소리 못 냄)\n고함항아리 보유 중\n생일이 두 개임 — 좀 더 사주가 좋은 생일로 공개했어요 ㅎㅅㅎ',
+    'info-faq':'진짜 500만원 쓰셨어요? | 데스크탑+아바타+@ 계산하면...\n이름 무슨 뜻이에요? | 타코야끼 마니 주세요. 그냥 제가 타코야끼를 조아함.',
+    'soop-url':'',
+    birthday:'02-06',
+  };
+  function soopAvatar(id){ if(!id) return null; id=id.trim().toLowerCase(); if(id.length<2||id.indexOf('{')>=0) return null;
+    return 'https://profile.img.sooplive.co.kr/LOGO/'+id.slice(0,2)+'/'+id+'/'+id+'.jpg'; }
+  function setTxt(id,v){ var el=document.getElementById(id); if(el&&v!=null&&v!=='') el.textContent=v; }
+
+  async function load(){
+    let saved={};
+    try{ const {data}=await db.from('profile').select('data').eq('id',1); if(data&&data[0]&&data[0].data) saved=data[0].data; }catch(e){ console.log('profile',e); }
+    const d={...defaults,...saved};
+
+    // 프사(필수①) — 헤더 + 내비
+    const url=d.avatar||soopAvatar(d['soop-id']);
+    [['avatarImg','avatarEmoji'],['navAv','navEm']].forEach(function(p){
+      var img=document.getElementById(p[0]), em=document.getElementById(p[1]);
+      if(url&&img){ img.onload=function(){ img.style.display='block'; if(em)em.style.display='none'; }; img.onerror=function(){ img.style.display='none'; }; img.src=url; }
+    });
+
+    setTxt('p-name', d['info-name']); setTxt('i-mbti', d['info-mbti']); setTxt('c-mbti', d['info-mbti']);
+    var say=document.getElementById('p-say'); if(say&&d['info-catchphrase']) say.textContent=d['info-catchphrase'];
+    setTxt('i-fandom', d['info-fandom']);
+    setTxt('i-meaning', d['info-meaning']);
+    setTxt('i-birth', d['info-birth']); setTxt('c-birth', d['info-birth']);
+    setTxt('i-debut', d['info-debut']); setTxt('c-debut', d['info-debut']);
+    if(d['info-schedule']){ setTxt('sched-text', d['info-schedule']); setTxt('c-time', (d['info-schedule'].split('·')[0]||'').trim()); }
+    applyLoveHate('love', d['like1']); applyLoveHate('hate', d['dislike1']);
+    renderTMI(d['info-tmi']); renderFAQ(d['info-faq']);
+    var soop=d['soop-url']||('https://www.sooplive.com/station/'+(d['soop-id']||'tamazu'));
+    renderLinks(soop, d.links);
+
+    loadVOD();
+    document.body.classList.add('ready');
+  }
+  function applyLoveHate(kind, val){
+    if(!val) return;
+    var m=val.match(/(\p{Emoji_Presentation}|\p{Extended_Pictographic})/u);
+    var emoji=m?m[0]:null; var text=val.replace(/(\p{Emoji_Presentation}|\p{Extended_Pictographic})/gu,'').trim();
+    var ve=document.getElementById(kind+'-e'), vv=document.getElementById(kind+'-v');
+    if(emoji&&ve) ve.textContent=emoji; if(vv) vv.textContent=text||val;
+  }
+
+  function esc(s){ return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function renderTMI(txt){ var el=document.getElementById('tmi-list'); if(!el||!txt) return;
+    el.innerHTML=txt.split('\n').map(function(l){ l=l.trim(); return l?'<li>'+esc(l)+'</li>':''; }).join(''); }
+  function renderFAQ(txt){ var el=document.getElementById('faq-list'); if(!el||!txt) return;
+    el.innerHTML=txt.split('\n').map(function(l){ l=l.trim(); if(!l) return '';
+      var p=l.split('|'); var q=(p[0]||'').trim(); var a=(p.slice(1).join('|')||'').trim();
+      return '<div class="q"><div class="qq">Q. '+esc(q)+'</div><div class="aa">'+esc(a)+'</div></div>'; }).join(''); }
+  function renderLinks(soop, links){ var el=document.getElementById('link-list'); if(!el) return;
+    var html='<a class="lchip" href="'+esc(soop)+'" target="_blank" rel="noopener">SOOP 방송국</a>';
+    (links||[]).forEach(function(l){ if(l&&l.name&&l.url) html+='<a class="lchip" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.name)+'</a>'; });
+    el.innerHTML=html; }
+
+  async function loadVOD(){
+    try{
+      const {data}=await db.from('original_songs').select('*').order('created_at',{ascending:false});
+      if(data&&data.length){
+        document.getElementById('ovod-grid').innerHTML=data.map(function(v){
+          var emb=v.vod_id ? '<iframe src="https://vod.sooplive.co.kr/player/'+v.vod_id+'/embed" allowfullscreen loading="lazy"></iframe>' : '<div class="ph">🎬</div>';
+          return '<div class="vitem"><div class="emb">'+emb+'</div><div class="tt">'+(v.title||'')+'</div></div>';
+        }).join('');
+      }
+    }catch(e){ console.log('vod',e); }
+  }
+
+  load();
+  setTimeout(function(){ document.body.classList.add('ready'); }, 1400);
+
+  function openInquiry(){ document.getElementById('iq-ov').classList.add('show'); }
+  function closeInquiry(){ document.getElementById('iq-ov').classList.remove('show'); }
+  async function sendInquiry(){
+    var n=document.getElementById('iq-nick').value.trim(); if(!n){ alert('닉네임을 적어주세요'); return; }
+    var m=document.getElementById('iq-msg').value.trim(); if(!m){ alert('문의 내용을 적어주세요'); return; }
+    var ok=await insertRow('inquiries',{ nickname:n, message:m });
+    if(ok){ alert('문의가 전송됐어요! ♥'); document.getElementById('iq-nick').value=''; document.getElementById('iq-msg').value=''; closeInquiry(); }
+    else alert('전송 실패 ㅠㅠ');
+  }
+  if(window.parent!==window && typeof initIframeResize==='function'){ window.addEventListener('load', initIframeResize); setTimeout(initIframeResize,800); }
+</script>
+<script>
+  (function(){ if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark');
+    var sw=document.getElementById('themeSwitch');
+    function r(){ if(sw) sw.textContent=document.body.classList.contains('dark')?'☀️':'🌙'; }
+    if(sw) sw.addEventListener('click', function(){ document.body.classList.toggle('dark'); localStorage.setItem('theme', document.body.classList.contains('dark')?'dark':'light'); r(); }); r();
+  })();
+</script>
+<script src="../fx.js"></script>
+</body>
+</html>
